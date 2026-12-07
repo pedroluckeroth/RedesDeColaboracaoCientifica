@@ -54,6 +54,15 @@ public sealed class MenuConsole
                     case 7:
                         AnalisarPeriodo();
                         break;
+                    case 8:
+                        ExibirRankingCompleto();
+                        break;
+                    case 9:
+                        ExibirCaminhoMinimo();
+                        break;
+                    case 10:
+                        ExibirEstruturaDaRede();
+                        break;
                     case 0:
                         Console.WriteLine("Encerrando a ferramenta. Ate mais!");
                         break;
@@ -83,6 +92,9 @@ public sealed class MenuConsole
         menu.AppendLine("5 - Areas de conhecimento conectadas");
         menu.AppendLine("6 - Evolucao anual da rede");
         menu.AppendLine("7 - Analisar um periodo");
+        menu.AppendLine("8 - Centralidade completa (grau, proximidade, intermediacao)");
+        menu.AppendLine("9 - Caminho minimo entre dois autores");
+        menu.AppendLine("10 - Estrutura da rede (componentes e distancias)");
         menu.AppendLine("0 - Sair");
         menu.AppendLine("-----------------------------------------------");
         return menu.ToString();
@@ -243,6 +255,94 @@ public sealed class MenuConsole
             foreach (var resultado in centrais)
                 Console.WriteLine($"- {resultado.Autor.Nome} (grau {resultado.Grau})");
         }
+    }
+
+    private void ExibirRankingCompleto()
+    {
+        Console.WriteLine();
+        Console.WriteLine("CENTRALIDADE COMPLETA (ordenada por intermediacao)");
+
+        var ranking = Centralidade.ObterRankingCompleto(_rede).Take(10).ToList();
+        if (ranking.Count == 0)
+        {
+            Console.WriteLine("Ainda nao existem autores cadastrados.");
+            return;
+        }
+
+        var posicao = 1;
+        foreach (var item in ranking)
+        {
+            Console.WriteLine(
+                $"{posicao}. {item.Autor.Nome} | grau: {item.Grau} | " +
+                $"proximidade: {item.Proximidade.ToString("F3", CultureInfo.InvariantCulture)} | " +
+                $"intermediacao: {item.Intermediacao.ToString("F3", CultureInfo.InvariantCulture)}");
+            posicao++;
+        }
+
+        Console.WriteLine("Intermediacao alta indica autores que fazem a ponte entre grupos.");
+    }
+
+    private void ExibirCaminhoMinimo()
+    {
+        Console.WriteLine();
+        Console.WriteLine("CAMINHO MINIMO ENTRE DOIS AUTORES");
+
+        var origem = LerAutorExistente("Autor de origem (nome): ");
+        var destino = LerAutorExistente("Autor de destino (nome): ");
+        if (origem is null || destino is null)
+            return;
+
+        var caminho = BuscasRede.ObterCaminhoMinimo(_rede, origem.Id, destino.Id);
+        if (caminho is null)
+        {
+            Console.WriteLine("Nao existe caminho: os autores estao em componentes diferentes.");
+            return;
+        }
+
+        Console.WriteLine($"Distancia: {caminho.Count - 1} coautoria(s)");
+        Console.WriteLine(string.Join(" -> ", caminho.Select(autor => autor.Nome)));
+    }
+
+    private void ExibirEstruturaDaRede()
+    {
+        Console.WriteLine();
+        Console.WriteLine("ESTRUTURA DA REDE");
+
+        if (_rede.Autores.Count == 0)
+        {
+            Console.WriteLine("Ainda nao existem autores cadastrados.");
+            return;
+        }
+
+        var resumo = BuscasRede.ObterResumoEstrutural(_rede);
+        Console.WriteLine($"Componentes conexas: {resumo.QuantidadeComponentes}");
+        Console.WriteLine($"Maior componente: {resumo.TamanhoMaiorComponente} autores " +
+            $"({resumo.FracaoNaMaiorComponente.ToString("P1", CultureInfo.InvariantCulture)} da rede)");
+        Console.WriteLine($"Autores isolados: {resumo.AutoresIsolados}");
+        Console.WriteLine($"Densidade: {resumo.Densidade.ToString("P1", CultureInfo.InvariantCulture)}");
+
+        var estatisticas = BuscasRede.CalcularEstatisticasDeDistancia(_rede);
+        if (estatisticas is null)
+        {
+            Console.WriteLine("Sem relacoes de coautoria para calcular distancias.");
+            return;
+        }
+
+        Console.WriteLine($"Diametro da maior componente: {estatisticas.Diametro}");
+        Console.WriteLine($"Distancia media na maior componente: " +
+            $"{estatisticas.DistanciaMedia.ToString("F2", CultureInfo.InvariantCulture)}");
+    }
+
+    private Domain.Autor? LerAutorExistente(string mensagem)
+    {
+        var nome = LerTextoObrigatorio(mensagem);
+        var autor = _rede.Autores.FirstOrDefault(item =>
+            string.Equals(item.Nome, nome, StringComparison.OrdinalIgnoreCase));
+
+        if (autor is null)
+            Console.WriteLine($"Autor '{nome}' nao encontrado na rede.");
+
+        return autor;
     }
 
     private static string LerTextoObrigatorio(string mensagem)
