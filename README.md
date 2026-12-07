@@ -24,6 +24,8 @@ O cadastro de uma publicacao com `k` autores cria ou atualiza as relacoes entre 
 5. Relacao entre areas de conhecimento a partir de autores que publicaram em mais de uma area.
 6. Evolucao anual da quantidade de autores ativos, publicacoes e relacoes de coautoria.
 7. Recorte temporal para comparar a rede em um intervalo de anos.
+8. Centralidade de proximidade (variante de Wasserman-Faust, valida para redes desconexas) e de intermediacao (algoritmo de Brandes).
+9. Buscas em largura: distancias, caminho minimo entre dois autores, diametro e distancia media da maior componente, densidade e autores isolados.
 
 ## Como executar
 
@@ -39,6 +41,14 @@ Para compilar em modo Release:
 ```bash
 dotnet build --configuration Release
 ```
+
+## Testes
+
+```bash
+dotnet test tests/AnaliseRedesColaboracao.Tests/AnaliseRedesColaboracao.Tests.csproj
+```
+
+Os testes (xUnit) usam redes pequenas com resultado calculado a mao (caminho, estrela, ciclo, clique), casos de borda (rede vazia, autor isolado, rede desconexa, autor inexistente), recortes temporais e uma comparacao da intermediacao de Brandes com uma implementacao ingenua em redes aleatorias.
 
 ## Dados de demonstracao
 
@@ -60,7 +70,10 @@ O proximo passo de dados e substituir ou complementar a amostra por uma base rea
 ```text
 AnaliseRedesColaboracao/
 |-- Algorithms/
-|   `-- AnaliseRede.cs
+|   |-- AnaliseRede.cs
+|   |-- BuscasRede.cs
+|   |-- Centralidade.cs
+|   `-- GrafoIndexado.cs
 |-- Console/
 |   `-- MenuConsole.cs
 |-- Data/
@@ -71,6 +84,8 @@ AnaliseRedesColaboracao/
 |-- Graph/
 |   |-- ArestaCoautoria.cs
 |   `-- RedeCoautoria.cs
+|-- tests/
+|   `-- AnaliseRedesColaboracao.Tests/
 |-- docs/
 |   |-- checklist-entregas.md
 |   `-- modelagem.md

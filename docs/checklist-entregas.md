@@ -36,7 +36,7 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 - [x] Criar menu minimo de console para o primeiro deploy.
 - [ ] Escolher e integrar base real de publicacoes.
 - [ ] Implementar importacao e validacao dos dados.
-- [ ] Criar testes automatizados e validar casos de borda.
+- [x] Criar testes automatizados e validar casos de borda (centralidade e buscas; faltam testes de construcao do grafo, comunidades e areas).
 - [ ] Comparar algoritmos e validar a qualidade dos resultados.
 - [ ] Criar interface grafica com visualizacao dos resultados para a versao final.
 - [ ] Registrar evolucao no Git com commits individuais e frequentes.
