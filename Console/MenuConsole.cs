@@ -1,18 +1,22 @@
 using AnaliseRedesColaboracao.Algorithms;
+using AnaliseRedesColaboracao.Data;
 using AnaliseRedesColaboracao.Graph;
 using AnaliseRedesColaboracao.Web;
 using System.Globalization;
 using System.Text;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace AnaliseRedesColaboracao.ConsoleApp;
 
 public sealed class MenuConsole
 {
     private readonly RedeCoautoria _rede;
+    private readonly FonteDados? _fonte;
 
-    public MenuConsole(RedeCoautoria rede)
+    public MenuConsole(RedeCoautoria rede, FonteDados? fonte = null)
     {
         _rede = rede;
+        _fonte = fonte;
     }
 
     public void Executar()
@@ -65,7 +69,7 @@ public sealed class MenuConsole
                         ExibirEstruturaDaRede();
                         break;
                     case 11:
-                        ServidorWeb.ExecutarInterativo(_rede);
+                        ServidorWeb.ExecutarInterativo(_rede, _fonte);
                         break;
                     case 0:
                         Console.WriteLine("Encerrando a ferramenta. Ate mais!");
@@ -108,6 +112,14 @@ public sealed class MenuConsole
     private void ExibirResumo()
     {
         var componentes = AnaliseRede.ObterComponentesConexas(_rede);
+        Console.WriteLine();
+        Console.WriteLine("RESUMO DA REDE");
+        if (_fonte is not null)
+        {
+            Console.WriteLine($"Base: {_fonte.Nome}");
+            if (!string.IsNullOrWhiteSpace(_fonte.Recorte))
+                Console.WriteLine($"Recorte: {_fonte.Recorte}");
+        }
         Console.WriteLine();
         Console.WriteLine("RESUMO DA REDE");
         Console.WriteLine($"Autores: { _rede.Autores.Count }");

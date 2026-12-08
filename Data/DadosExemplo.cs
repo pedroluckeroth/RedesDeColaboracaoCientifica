@@ -4,7 +4,7 @@ namespace AnaliseRedesColaboracao.Data;
 
 public static class DadosExemplo
 {
-    public static RedeCoautoria CriarRede()
+       public static RedeCoautoria CriarRede()
     {
         var rede = new RedeCoautoria();
 

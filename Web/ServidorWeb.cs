@@ -1,4 +1,5 @@
-﻿using AnaliseRedesColaboracao.Graph;
+﻿using AnaliseRedesColaboracao.Data;
+using AnaliseRedesColaboracao.Graph;
 using System.Diagnostics;
 using System.Net;
 using System.Reflection;
@@ -13,26 +14,29 @@ namespace AnaliseRedesColaboracao.Web
     /// Usa apenas HttpListener, que já vem no .NET: não há pacotes extras.
     /// </summary>
 
-    public sealed class ServidorWeb: IDisposable
+    public sealed class ServidorWeb : IDisposable
     {
         public sealed record CadastroRequest(string? Titulo, int Ano, string? Area, List<string>? Autores);
 
         private readonly RedeCoautoria _rede;
+        private readonly FonteDados? _fonte;
         private readonly HttpListener _listener;
         private readonly object _trava = new();
+        private readonly Dictionary<string, string> _cacheDeRedes = []; // JSON por período; limpo a cada publicação cadastrada
         private readonly int _porta;
 
         public string Url => $"http://localhost:{_porta}/";
 
-        private ServidorWeb(RedeCoautoria rede, HttpListener listener, int porta)
+        private ServidorWeb(RedeCoautoria rede, FonteDados? fonte, HttpListener listener, int porta)
         {
             _rede = rede;
+            _fonte = fonte;
             _listener = listener;
             _porta = porta;
         }
 
         /// <summary>Procura uma porta livre a partir de <paramref name="portaInicial"/> e começa a atender.</summary>
-        public static ServidorWeb Iniciar(RedeCoautoria rede, int portaInicial = 5080)
+        public static ServidorWeb Iniciar(RedeCoautoria rede, FonteDados? fonte = null, int portaInicial = 5080)
         {
             ArgumentNullException.ThrowIfNull(rede);
 
@@ -51,7 +55,7 @@ namespace AnaliseRedesColaboracao.Web
                     continue;
                 }
 
-                var servidor = new ServidorWeb(rede, listener, porta);
+                var servidor = new ServidorWeb(rede, fonte, listener, porta);
                 _ = Task.Run(servidor.AtenderAsync);
                 return servidor;
             }
@@ -62,9 +66,9 @@ namespace AnaliseRedesColaboracao.Web
         /// <summary>
         /// Abre a interface no navegador e espera ENTER para encerrar. Usado pelo menu e por --web.
         /// </summary>
-        public static void ExecutarInterativo(RedeCoautoria rede)
+        public static void ExecutarInterativo(RedeCoautoria rede, FonteDados? fonte = null)
         {
-            using var servidor = Iniciar(rede);
+            using var servidor = Iniciar(rede, fonte);
             Console.WriteLine($"Interface gráfica disponível em {servidor.Url}");
 
             try
@@ -140,8 +144,16 @@ namespace AnaliseRedesColaboracao.Web
                     case ("GET", "/api/rede"):
                         lock (_trava)
                         {
-                            var dto = ApiRede.MontarRede(_rede, LerAno(requisicao, "de"), LerAno(requisicao, "ate"));
-                            Responder(contexto, 200, "application/json; charset=utf-8", Serializar(dto));
+                            var de = LerAno(requisicao, "de");
+                            var ate = LerAno(requisicao, "ate");
+                            var chave = $"{de}|{ate}";
+                            if (!_cacheDeRedes.TryGetValue(chave, out var json))
+                            {
+                                json = Serializar(ApiRede.MontarRede(_rede, de, ate, _fonte));
+                                _cacheDeRedes[chave] = json;
+                            }
+
+                            Responder(contexto, 200, "application/json; charset=utf-8", json);
                         }
                         break;
 
@@ -193,6 +205,7 @@ namespace AnaliseRedesColaboracao.Web
             lock (_trava)
             {
                 var quantidade = ApiRede.CadastrarPublicacao(_rede, dados.Titulo, dados.Ano, dados.Area, dados.Autores);
+                _cacheDeRedes.Clear();
                 Responder(contexto, 201, "application/json; charset=utf-8", Serializar(new { autores = quantidade }));
             }
         }
