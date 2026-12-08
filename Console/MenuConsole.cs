@@ -1,7 +1,8 @@
-using System.Globalization;
-using System.Text;
 using AnaliseRedesColaboracao.Algorithms;
 using AnaliseRedesColaboracao.Graph;
+using AnaliseRedesColaboracao.Web;
+using System.Globalization;
+using System.Text;
 
 namespace AnaliseRedesColaboracao.ConsoleApp;
 
@@ -63,6 +64,9 @@ public sealed class MenuConsole
                     case 10:
                         ExibirEstruturaDaRede();
                         break;
+                    case 11:
+                        ServidorWeb.ExecutarInterativo(_rede);
+                        break;
                     case 0:
                         Console.WriteLine("Encerrando a ferramenta. Ate mais!");
                         break;
@@ -95,6 +99,7 @@ public sealed class MenuConsole
         menu.AppendLine("8 - Centralidade completa (grau, proximidade, intermediacao)");
         menu.AppendLine("9 - Caminho minimo entre dois autores");
         menu.AppendLine("10 - Estrutura da rede (componentes e distancias)");
+        menu.AppendLine("11 - Abrir interface gráfica");
         menu.AppendLine("0 - Sair");
         menu.AppendLine("-----------------------------------------------");
         return menu.ToString();

@@ -38,7 +38,7 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 - [ ] Implementar importacao e validacao dos dados.
 - [x] Criar testes automatizados e validar casos de borda (centralidade e buscas; faltam testes de construcao do grafo, comunidades e areas).
 - [ ] Comparar algoritmos e validar a qualidade dos resultados.
-- [ ] Criar interface grafica com visualizacao dos resultados para a versao final.
+- [x] Criar interface grafica com visualizacao dos resultados para a versao final (pagina web em `Web/`, `dotnet run -- --web`).
 - [ ] Registrar evolucao no Git com commits individuais e frequentes.
 - [ ] Avaliar desempenho com diferentes tamanhos de entrada.
 

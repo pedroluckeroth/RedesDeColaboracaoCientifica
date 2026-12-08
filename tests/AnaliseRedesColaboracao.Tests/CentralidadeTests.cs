@@ -1,7 +1,6 @@
 ﻿using AnaliseRedesColaboracao.Algorithms;
 using AnaliseRedesColaboracao.Data;
 using AnaliseRedesColaboracao.Graph;
-using Xunit;
 
 namespace AnaliseRedesColaboracao.Tests
 {

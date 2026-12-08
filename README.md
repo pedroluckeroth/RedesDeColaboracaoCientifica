@@ -26,6 +26,7 @@ O cadastro de uma publicacao com `k` autores cria ou atualiza as relacoes entre 
 7. Recorte temporal para comparar a rede em um intervalo de anos.
 8. Centralidade de proximidade (variante de Wasserman-Faust, valida para redes desconexas) e de intermediacao (algoritmo de Brandes).
 9. Buscas em largura: distancias, caminho minimo entre dois autores, diametro e distancia media da maior componente, densidade e autores isolados.
+10. Interface grafica no navegador: grafo interativo, recorte por periodo, ranking, caminho minimo, evolucao anual, areas e cadastro de publicacoes.
 
 ## Como executar
 
@@ -33,8 +34,11 @@ Com o SDK do .NET 10 instalado:
 
 ```bash
 dotnet restore
-dotnet run
+dotnet run            # menu de console (a opcao 11 abre a interface grafica)
+dotnet run -- --web   # abre direto a interface grafica no navegador
 ```
+
+A interface grafica e uma pagina web servida pelo proprio programa em `http://localhost:5080/` (se a porta estiver ocupada, usa a proxima livre). Ela usa apenas `HttpListener`, que ja vem no .NET, e uma pagina HTML sem bibliotecas externas: o layout do grafo (forcas de Fruchterman-Reingold) e os graficos sao implementados no proprio projeto. Os calculos continuam todos em C#; a pagina so exibe os resultados que o servidor entrega em JSON.
 
 Para compilar em modo Release:
 
@@ -63,7 +67,7 @@ O proximo passo de dados e substituir ou complementar a amostra por uma base rea
 - O ranking utiliza centralidade de grau. Outras metricas (por exemplo, intermedialidade e proximidade) podem ser avaliadas como extensao.
 - A identificacao de autores pelo nome e provisoria. Em uma base real, deve-se priorizar um identificador persistente (por exemplo, ORCID ou identificador da propria fonte) para evitar confundir homonimos ou duplicar autores.
 - O recorte temporal reconstrói a rede a partir das publicacoes dentro do intervalo informado. Assim, o grau e as demais metricas sao recalculados para aquele periodo.
-- A interface deste primeiro deploy e de console. O enunciado solicita apresentar uma interface grafica com os resultados no trabalho desenvolvido; portanto, tratem este menu como prototipo funcional inicial e planejem uma interface visual para a versao final, conforme alinhamento com o professor.
+- O menu de console continua disponivel como prototipo, e a interface grafica web (`dotnet run -- --web`) apresenta os resultados visualmente, como pede o enunciado. Para redes muito grandes, o grafo exibe apenas os N autores de maior metrica (controle "Autores exibidos"), porque desenhar milhares de vertices deixaria a leitura inviavel; as metricas sao sempre calculadas sobre a rede inteira.
 
 ## Estrutura do projeto
 
@@ -78,6 +82,10 @@ AnaliseRedesColaboracao/
 |   `-- MenuConsole.cs
 |-- Data/
 |   `-- DadosExemplo.cs
+|-- Web/
+|   |-- ApiRede.cs
+|   |-- ServidorWeb.cs
+|   `-- wwwroot/index.html
 |-- Domain/
 |   |-- Autor.cs
 |   `-- Publicacao.cs
