@@ -32,6 +32,14 @@ Console.WriteLine($"Base carregada: {baseDeDados.Fonte.Nome} " +
 if (baseDeDados.Aviso is not null)
     Console.WriteLine($"Aviso: {baseDeDados.Aviso}");
 
+if (args.Contains("--experimentos"))
+{
+    var indice = Array.IndexOf(args, "--experimentos");
+    var saida = indice + 1 < args.Length && !args[indice + 1].StartsWith("--") ? args[indice + 1] : "resultados-experimentos.md";
+    AnaliseRedesColaboracao.Experimentos.ExperimentosDeDesempenho.Executar(baseDeDados.Rede, baseDeDados.Fonte, saida, Console.Out);
+    return 0;
+}
+
 if (args.Contains("--web"))
 {
     ServidorWeb.ExecutarInterativo(baseDeDados.Rede, baseDeDados.Fonte);
@@ -87,4 +95,5 @@ static int PrepararMadStat(string[] args)
         Console.WriteLine($"Nao foi possivel preparar a base: {excecao.Message}");
         return 1;
     }
+
 }

@@ -38,6 +38,7 @@ dotnet run            # menu de console (a opcao 11 abre a interface grafica)
 dotnet run -- --web   # abre direto a interface grafica no navegador
 dotnet run -- --web --dados outra_base.csv   # usa outro CSV no mesmo formato
 dotnet run -- --demo  # usa a amostra ficticia pequena, em vez da base real
+dotnet run -- --experimentos [relatorio.md]   # mede desempenho e compara abordagens (leva uns 1 a 2 minutos)
 dotnet run -- --preparar-madstat <pasta "Full data"> <saida.csv>   # regenera o CSV a partir da MADStat original
 ```
 
@@ -65,6 +66,18 @@ A base real e o **MADStat** (Ji, Jin, Ke e Li, JBES 2022), um conjunto de public
 
 A amostra de oito publicacoes **ficticias** continua disponivel com `--demo`, apenas para demonstracao e testes; nao deve ser apresentada como producao cientifica real.
 
+## Experimentos e desempenho
+
+`dotnet run -- --experimentos` roda os experimentos na base carregada e grava um relatorio em Markdown (por padrao `resultados-experimentos.md`). Um exemplo gerado com a base real esta em [`docs/resultados-experimentos.md`](docs/resultados-experimentos.md); os tempos dependem da maquina, entao refaca a medicao na maquina usada no relatorio. O relatorio traz:
+
+1. **Crescimento com o tamanho da rede:** tempos de componentes, comunidades e centralidades em janelas cumulativas de anos.
+2. **Intermediacao em tres abordagens:** ingenua O(V^3), Brandes sequencial e o motor paralelo do projeto, com a maior diferenca numerica entre os resultados.
+3. **Estrutura de dados:** buscas em largura com dicionarios x vetores de inteiros.
+4. **Metricas entre si:** correlacao de Spearman e sobreposicao do top 10 entre grau, proximidade e intermediacao.
+5. **Comunidades:** propagacao de rotulos (1, 3 e 30 iteracoes) contra componentes conexas, avaliadas por modularidade.
+
+O codigo esta em `Experimentos/` e a modularidade em `Algorithms/QualidadeDeComunidades.cs`.
+
 ## Restricoes e cuidados metodologicos
 
 - As estruturas de grafo e os algoritmos estao implementados no projeto, usando colecoes basicas do .NET. Nenhuma biblioteca pronta de processamento de grafos e utilizada.
@@ -83,7 +96,12 @@ AnaliseRedesColaboracao/
 |   |-- BuscasRede.cs
 |   |-- Centralidade.cs
 |   |-- GrafoIndexado.cs
-|   `-- MotorDeCaminhos.cs
+|   |-- MotorDeCaminhos.cs
+|   `-- QualidadeDeComunidades.cs
+|-- Experimentos/
+|   |-- AlgoritmosDeReferencia.cs
+|   |-- Estatistica.cs
+|   `-- ExperimentosDeDesempenho.cs
 |-- Console/
 |   `-- MenuConsole.cs
 |-- Data/
@@ -110,7 +128,8 @@ AnaliseRedesColaboracao/
 |   `-- AnaliseRedesColaboracao.Tests/
 |-- docs/
 |   |-- checklist-entregas.md
-|   `-- modelagem.md
+|   |-- modelagem.md
+|   `-- resultados-experimentos.md
 |-- .github/workflows/dotnet.yml
 |-- AnaliseRedesColaboracao.csproj
 |-- Program.cs
@@ -124,7 +143,7 @@ O workflow em `.github/workflows/dotnet.yml` executa restore e build com .NET 10
 - Identificadores persistentes de autores (a base atual so permite identificar por nome).
 - Avaliar a qualidade das comunidades (a propagacao de rotulos e heuristica e gera muitas comunidades pequenas).
 - Testes automatizados para comunidades e filtros temporais.
-- Comparacao de comunidades com outra abordagem e discussao das limitacoes.
+- Comparar a propagacao de rotulos com um metodo que otimize a modularidade diretamente.
 - Metricas adicionais de centralidade e analises por area/instituicao.
 - Interface grafica para apresentar a rede e os resultados.
 - Avaliacao de desempenho com conjuntos de dados de tamanhos distintos.
