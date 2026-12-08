@@ -20,6 +20,15 @@ public sealed record MetricasAutor(
     double Intermediacao);
 
 /// <summary>
+/// Ranking completo de centralidade e estatísticas de distância da maior componente.
+/// </summary>
+/// <param name="Ranking">Autores com todas as métricas, do mais ao menos intermediário.</param>
+/// <param name="Distancias">Diâmetro e distância média da maior componente; null se não houver nenhuma coautoria.</param>
+public sealed record AnaliseDeCentralidade(
+    IReadOnlyList<MetricasAutor> Ranking,
+    EstatisticasDeDistancia? Distancias);
+
+/// <summary>
 /// Métricas de centralidade calculadas sobre o grafo não direcionado de coautoria.
 /// Proximidade e intermediação consideram os caminhos sem peso (número de saltos),
 /// ou seja, a distância entre dois autores é a quantidade mínima de coautorias
@@ -40,27 +49,8 @@ public static class Centralidade
     public static IReadOnlyDictionary<string, double> CalcularProximidade(RedeCoautoria rede)
     {
         var grafo = GrafoIndexado.Criar(rede);
-        var n = grafo.Quantidade;
-        var resultado = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
-
-        var distancias = new int[n];
-        var ordem = new int[n];
-
-        for (var origem = 0; origem < n; origem++)
-        {
-            var alcancados = grafo.BuscaEmLargura(origem, distancias, ordem) - 1;
-            long somaDistancias = 0;
-            for (var i = 1; i <= alcancados; i++)
-                somaDistancias += distancias[ordem[i]];
-
-            var proximidade = alcancados == 0 || n <= 1
-                ? 0.0
-                : (alcancados / (double)(n - 1)) * (alcancados / (double)somaDistancias);
-
-            resultado[grafo.Autores[origem].Id] = proximidade;
-        }
-
-        return resultado;
+        var motor = MotorDeCaminhos.Executar(grafo, calcularIntermediacao: false);
+        return ParaDicionario(grafo, motor.Proximidade);
     }
 
     /// <summary>
@@ -78,91 +68,67 @@ public static class Centralidade
     public static IReadOnlyDictionary<string, double> CalcularIntermediacao(RedeCoautoria rede, bool normalizar = true)
     {
         var grafo = GrafoIndexado.Criar(rede);
-        var n = grafo.Quantidade;
-
-        var bruta = new double[n];
-        var distancias = new int[n];
-        var ordem = new int[n];
-        var caminhos = new double[n]; // sigma: quantidade de caminhos mínimos da origem até cada vértice
-        var dependencia = new double[n]; // delta
-
-        for (var origem = 0; origem < n; origem++)
-        {
-            // Fase 1: BFS contando caminhos mínimos. O vetor "ordem" guarda os vértices
-            // do mais próximo ao mais distante da origem (serve de fila e, depois, de pilha).
-            var alcancados = grafo.BuscaEmLargura(origem, distancias, ordem);
-
-            Array.Clear(caminhos, 0, n);
-            Array.Clear(dependencia, 0, n);
-            caminhos[origem] = 1;
-
-            for (var i = 0; i < alcancados; i++)
-            {
-                var atual = ordem[i];
-                foreach (var vizinho in grafo.Adjacencia[atual])
-                {
-                    if (distancias[vizinho] == distancias[atual] + 1)
-                        caminhos[vizinho] += caminhos[atual];
-                }
-            }
-
-            // Fase 2: do mais distante para o mais próximo, acumula a dependência
-            // de cada vértice sobre seus predecessores nos caminhos mínimos.
-            for (var i = alcancados - 1; i >= 0; i--)
-            {
-                var w = ordem[i];
-                foreach (var v in grafo.Adjacencia[w])
-                {
-                    if (distancias[v] == distancias[w] - 1)
-                        dependencia[v] += caminhos[v] / caminhos[w] * (1.0 + dependencia[w]);
-                }
-
-                if (w != origem)
-                    bruta[w] += dependencia[w];
-            }
-        }
-
-        var resultado = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
-        // Cada par não ordenado {s, t} foi somado duas vezes (s -> t e t -> s).
-        var divisor = normalizar && n > 2 ? (n - 1.0) * (n - 2.0) : 2.0;
-
-        for (var i = 0; i < n; i++)
-            resultado[grafo.Autores[i].Id] = bruta[i] / divisor;
-
-        return resultado;
+        var motor = MotorDeCaminhos.Executar(grafo, calcularIntermediacao: true);
+        return ParaDicionario(grafo, Normalizar(motor.IntermediacaoBruta, grafo.Quantidade, normalizar));
     }
 
     /// <summary>
     /// Ranking com todas as métricas. Ordena por intermediação, depois por grau,
     /// força, proximidade e nome, para que o resultado seja sempre reproduzível.
     /// </summary>
-    public static IReadOnlyList<MetricasAutor> ObterRankingCompleto(RedeCoautoria rede)
+    public static IReadOnlyList<MetricasAutor> ObterRankingCompleto(RedeCoautoria rede) =>
+        AnalisarCompleto(rede).Ranking;
+
+    /// <summary>
+    /// Calcula, em uma só passada de buscas em largura, o ranking completo e as estatísticas de distância
+    /// (diâmetro e distância média da maior componente). É o jeito mais barato de obter tudo de uma vez.
+    /// </summary>
+    public static AnaliseDeCentralidade AnalisarCompleto(RedeCoautoria rede)
     {
-        var proximidade = CalcularProximidade(rede);
-        var intermediacao = CalcularIntermediacao(rede);
-        var n = rede.Autores.Count;
+        var grafo = GrafoIndexado.Criar(rede);
+        var n = grafo.Quantidade;
+        var motor = MotorDeCaminhos.Executar(grafo, calcularIntermediacao: true);
+        var intermediacao = Normalizar(motor.IntermediacaoBruta, n, normalizar: true);
 
-        return rede.Autores
-            .Select(autor =>
-            {
-                var vizinhos = rede.ObterVizinhos(autor.Id);
-                var grau = vizinhos.Count;
-                var forca = vizinhos.Sum(item => item.Aresta.Peso);
-                var centralidadeDeGrau = n <= 1 ? 0.0 : grau / (double)(n - 1);
+        var ranking = new List<MetricasAutor>(n);
+        for (var i = 0; i < n; i++)
+        {
+            var autor = grafo.Autores[i];
+            var vizinhos = rede.ObterVizinhos(autor.Id);
+            var grau = vizinhos.Count;
+            var forca = vizinhos.Sum(item => item.Aresta.Peso);
+            var centralidadeDeGrau = n <= 1 ? 0.0 : grau / (double)(n - 1);
+            ranking.Add(new MetricasAutor(autor, grau, forca, centralidadeDeGrau, motor.Proximidade[i], intermediacao[i]));
+        }
 
-                return new MetricasAutor(
-                    autor,
-                    grau,
-                    forca,
-                    centralidadeDeGrau,
-                    proximidade[autor.Id],
-                    intermediacao[autor.Id]);
-            })
+        var ordenado = ranking
             .OrderByDescending(item => item.Intermediacao)
             .ThenByDescending(item => item.Grau)
             .ThenByDescending(item => item.Forca)
             .ThenByDescending(item => item.Proximidade)
             .ThenBy(item => item.Autor.Nome, StringComparer.OrdinalIgnoreCase)
             .ToList();
+
+        return new AnaliseDeCentralidade(ordenado, MotorDeCaminhos.ExtrairEstatisticas(grafo, motor));
+    }
+
+    // Cada par não ordenado {s, t} foi somado duas vezes (s -> t e t -> s); o máximo possível é (n - 1)(n - 2) / 2.
+    private static double[] Normalizar(double[] bruta, int n, bool normalizar)
+    {
+        var divisor = normalizar && n > 2 ? (n - 1.0) * (n - 2.0) : 2.0;
+        var resultado = new double[bruta.Length];
+        for (var i = 0; i < bruta.Length; i++)
+            resultado[i] = bruta[i] / divisor;
+
+        return resultado;
+    }
+
+    private static Dictionary<string, double> ParaDicionario(GrafoIndexado grafo, double[] valores)
+    {
+        var resultado = new Dictionary<string, double>(grafo.Quantidade, StringComparer.OrdinalIgnoreCase);
+        for (var i = 0; i < grafo.Quantidade; i++)
+            resultado[grafo.Autores[i].Id] = valores[i];
+
+        return resultado;
     }
 }

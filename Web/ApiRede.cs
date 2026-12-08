@@ -1,21 +1,22 @@
 ﻿using AnaliseRedesColaboracao.Algorithms;
+using AnaliseRedesColaboracao.Data;
 using AnaliseRedesColaboracao.Domain;
 using AnaliseRedesColaboracao.Graph;
-using System.Text.Json;
 using System.Text.Encodings.Web;
+using System.Text.Json;
 
 namespace AnaliseRedesColaboracao.Web
 {
     public sealed record AutorDto(
-    string Id,
-    string Nome,
-    int Grau,
-    int Forca,
-    double CentralidadeDeGrau,
-    double Proximidade,
-    double Intermediacao,
-    int Comunidade,
-    int Componente);
+        string Id,
+        string Nome,
+        int Grau,
+        int Forca,
+        double CentralidadeDeGrau,
+        double Proximidade,
+        double Intermediacao,
+        int Comunidade,
+        int Componente);
 
     public sealed record ArestaDto(
         string A,
@@ -50,7 +51,8 @@ namespace AnaliseRedesColaboracao.Web
         IReadOnlyList<ArestaDto> Arestas,
         IReadOnlyList<EvolucaoDto> Evolucao,
         IReadOnlyList<AreaDto> Areas,
-        IReadOnlyList<ResultadoConexaoAreas> Conexoes);
+        IReadOnlyList<ResultadoConexaoAreas> Conexoes,
+        FonteDados? Fonte = null);
 
     public sealed record AutorRefDto(string Id, string Nome);
 
@@ -75,18 +77,19 @@ namespace AnaliseRedesColaboracao.Web
         /// A evolução anual e os anos mínimo/máximo sempre cobrem a rede inteira, para o gráfico
         /// e o controle de período não mudarem de escala quando o recorte muda.
         /// </summary>
-        public static RedeDto MontarRede(RedeCoautoria rede, int? de, int? ate)
+        public static RedeDto MontarRede(RedeCoautoria rede, int? de, int? ate, FonteDados? fonte = null)
         {
             ArgumentNullException.ThrowIfNull(rede);
 
             var anos = rede.Publicacoes.Select(publicacao => publicacao.Ano).Distinct().Order().ToList();
             var visao = de.HasValue || ate.HasValue ? rede.CriarVisaoTemporal(de, ate) : rede;
 
-            var ranking = Centralidade.ObterRankingCompleto(visao);
+            var analise = Centralidade.AnalisarCompleto(visao); // proximidade, intermediação e distâncias em uma passada
+            var ranking = analise.Ranking;
             var comunidades = AnaliseRede.DetectarComunidadesPorPropagacaoDeRotulos(visao);
             var componentes = AnaliseRede.ObterComponentesConexas(visao);
             var estrutura = BuscasRede.ObterResumoEstrutural(visao);
-            var distancias = BuscasRede.CalcularEstatisticasDeDistancia(visao);
+            var distancias = analise.Distancias;
 
             var comunidadePorAutor = IndexarPorGrupo(comunidades);
             var componentePorAutor = IndexarPorGrupo(componentes);
@@ -155,7 +158,8 @@ namespace AnaliseRedesColaboracao.Web
                 arestas,
                 evolucao,
                 areas,
-                AnaliseRede.ObterConexoesEntreAreas(visao));
+                AnaliseRede.ObterConexoesEntreAreas(visao),
+                fonte);
         }
 
         /// <summary>

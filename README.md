@@ -36,7 +36,12 @@ Com o SDK do .NET 10 instalado:
 dotnet restore
 dotnet run            # menu de console (a opcao 11 abre a interface grafica)
 dotnet run -- --web   # abre direto a interface grafica no navegador
+dotnet run -- --web --dados outra_base.csv   # usa outro CSV no mesmo formato
+dotnet run -- --demo  # usa a amostra ficticia pequena, em vez da base real
+dotnet run -- --preparar-madstat <pasta "Full data"> <saida.csv>   # regenera o CSV a partir da MADStat original
 ```
+
+Sem argumentos, o programa carrega a base real `dados/madstat_estatistica_2001_2015.csv` (copiada para a pasta de saida no build). Se o arquivo nao for encontrado, avisa e cai na amostra ficticia.
 
 A interface grafica e uma pagina web servida pelo proprio programa em `http://localhost:5080/` (se a porta estiver ocupada, usa a proxima livre). Ela usa apenas `HttpListener`, que ja vem no .NET, e uma pagina HTML sem bibliotecas externas: o layout do grafo (forcas de Fruchterman-Reingold) e os graficos sao implementados no proprio projeto. Os calculos continuam todos em C#; a pagina so exibe os resultados que o servidor entrega em JSON.
 
@@ -54,18 +59,18 @@ dotnet test tests/AnaliseRedesColaboracao.Tests/AnaliseRedesColaboracao.Tests.cs
 
 Os testes (xUnit) usam redes pequenas com resultado calculado a mao (caminho, estrela, ciclo, clique), casos de borda (rede vazia, autor isolado, rede desconexa, autor inexistente), recortes temporais e uma comparacao da intermediacao de Brandes com uma implementacao ingenua em redes aleatorias.
 
-## Dados de demonstracao
+## Base de dados
 
-O prototipo inicia com oito publicacoes e um pequeno conjunto de autores **ficticios**, criado apenas para demonstrar as funcionalidades. Esses dados nao devem ser apresentados no relatorio como producao cientifica real.
+A base real e o **MADStat** (Ji, Jin, Ke e Li, JBES 2022), um conjunto de publicacoes de estatistica. Usamos o recorte de seis periodicos (AoS, JASA, Bka, JRSSB, Bcs, AoAS) entre 2001 e 2015: 7.640 artigos, 8.096 autores, 16.763 relacoes de coautoria e 636 componentes conexas. Aqui a "area" de cada publicacao e o periodico. Fonte, citacao, formato do CSV, como regenerar (`dotnet run -- --preparar-madstat ...`, tudo em C#) e limitacoes estao em [`dados/README.md`](dados/README.md).
 
-O proximo passo de dados e substituir ou complementar a amostra por uma base real, documentando fonte, criterios de selecao, campos utilizados, periodo e eventuais tratamentos.
+A amostra de oito publicacoes **ficticias** continua disponivel com `--demo`, apenas para demonstracao e testes; nao deve ser apresentada como producao cientifica real.
 
 ## Restricoes e cuidados metodologicos
 
 - As estruturas de grafo e os algoritmos estao implementados no projeto, usando colecoes basicas do .NET. Nenhuma biblioteca pronta de processamento de grafos e utilizada.
 - A propagacao de rotulos e uma heuristica de deteccao de comunidades. Os resultados podem variar conforme a estrutura da rede e nao devem ser tratados como uma particao definitiva ou prova de comunidades sociais reais.
-- O ranking utiliza centralidade de grau. Outras metricas (por exemplo, intermedialidade e proximidade) podem ser avaliadas como extensao.
-- A identificacao de autores pelo nome e provisoria. Em uma base real, deve-se priorizar um identificador persistente (por exemplo, ORCID ou identificador da propria fonte) para evitar confundir homonimos ou duplicar autores.
+- O ranking ordena por intermediacao e mostra tambem grau, forca e proximidade. Em redes desconexas a proximidade usa a formula de Wasserman-Faust.
+- A identificacao de autores e feita pelo nome. No MADStat os nomes ja vem desambiguados pelos autores da base (homonimos recebem um numero, como "Min 1 Zhang"), mas isso nao e perfeito. Em outras bases, deve-se priorizar um identificador persistente (por exemplo, ORCID ou identificador da propria fonte) para evitar confundir homonimos ou duplicar autores.
 - O recorte temporal reconstrói a rede a partir das publicacoes dentro do intervalo informado. Assim, o grau e as demais metricas sao recalculados para aquele periodo.
 - O menu de console continua disponivel como prototipo, e a interface grafica web (`dotnet run -- --web`) apresenta os resultados visualmente, como pede o enunciado. Para redes muito grandes, o grafo exibe apenas os N autores de maior metrica (controle "Autores exibidos"), porque desenhar milhares de vertices deixaria a leitura inviavel; as metricas sao sempre calculadas sobre a rede inteira.
 
@@ -77,11 +82,20 @@ AnaliseRedesColaboracao/
 |   |-- AnaliseRede.cs
 |   |-- BuscasRede.cs
 |   |-- Centralidade.cs
-|   `-- GrafoIndexado.cs
+|   |-- GrafoIndexado.cs
+|   `-- MotorDeCaminhos.cs
 |-- Console/
 |   `-- MenuConsole.cs
 |-- Data/
-|   `-- DadosExemplo.cs
+|   |-- BaseDeDados.cs
+|   |-- DadosExemplo.cs
+|   |-- FonteDados.cs
+|   |-- ImportadorCsv.cs
+|   |-- LeitorRData.cs
+|   `-- PreparadorMadStat.cs
+|-- dados/
+|   |-- README.md
+|   `-- madstat_estatistica_2001_2015.csv
 |-- Web/
 |   |-- ApiRede.cs
 |   |-- ServidorWeb.cs
@@ -107,9 +121,9 @@ O workflow em `.github/workflows/dotnet.yml` executa restore e build com .NET 10
 
 ## Proximas evolucoes
 
-- Importacao de CSV e validacao de identificadores de autores.
-- Escolha e documentacao de uma base real de publicacoes.
-- Testes automatizados para insercao de publicacoes, pesos, centralidade, comunidades e filtros temporais.
+- Identificadores persistentes de autores (a base atual so permite identificar por nome).
+- Avaliar a qualidade das comunidades (a propagacao de rotulos e heuristica e gera muitas comunidades pequenas).
+- Testes automatizados para comunidades e filtros temporais.
 - Comparacao de comunidades com outra abordagem e discussao das limitacoes.
 - Metricas adicionais de centralidade e analises por area/instituicao.
 - Interface grafica para apresentar a rede e os resultados.
