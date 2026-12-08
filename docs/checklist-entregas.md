@@ -4,24 +4,24 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 
 ## Antes de desenvolver
 
-- [ ] Definir pergunta de pesquisa e recorte (area, instituicao, pais, periodo ou outro criterio).
-- [ ] Escolher fonte/base de publicacoes e verificar licenca, cobertura e campos disponiveis.
-- [ ] Definir identificador de autor e estrategia de desambiguacao.
-- [ ] Formalizar a modelagem e justificar grafo, vertices, arestas, pesos e metadados.
-- [ ] Produzir diagrama UML da solucao.
-- [ ] Escrever plano de desenvolvimento e responsabilidades iniciais.
+- [x] Definir pergunta de pesquisa e recorte (area, instituicao, pais, periodo ou outro criterio). (pergunta em `docs/modelagem.md`; recorte: 6 periodicos, 2001 a 2015)
+- [x] Escolher fonte/base de publicacoes e verificar licenca, cobertura e campos disponiveis. (MADStat; a licenca nao e declarada, ver `Data/README.md`)
+- [x] Definir identificador de autor e estrategia de desambiguacao. (nome do autor; homonimos recebem numero na MADStat)
+- [x] Formalizar a modelagem e justificar grafo, vertices, arestas, pesos e metadados.
+- [ ] Produzir diagrama UML da solucao. (existe a v01 em `docs/UMLs`; atualizar com as classes novas)
+- [ ] Escrever plano de desenvolvimento e responsabilidades iniciais. (plano em `docs/modelagem.md`; faltam 2 integrantes em `docs/grupo-e-responsabilidades.md`)
 
 ## Etapa 1 - Modelagem e planejamento da solucao
 
 **Entregavel indicado no enunciado:** documento com descricao do problema, justificativa da modelagem e plano de desenvolvimento.
 
-- [ ] Contextualizacao do problema e motivacao.
-- [ ] Objetivos e perguntas que a ferramenta pretende responder.
-- [ ] Definicao formal dos vertices, arestas, direcao, pesos e atributos.
-- [ ] Justificativa da representacao escolhida e suas limitacoes.
-- [ ] Definicao dos algoritmos de grafos que serao implementados.
-- [ ] Diagrama UML e descricao das principais classes/estruturas.
-- [ ] Plano de desenvolvimento, cronograma e divisao de responsabilidades.
+- [x] Contextualizacao do problema e motivacao.
+- [x] Objetivos e perguntas que a ferramenta pretende responder.
+- [x] Definicao formal dos vertices, arestas, direcao, pesos e atributos.
+- [x] Justificativa da representacao escolhida e suas limitacoes.
+- [x] Definicao dos algoritmos de grafos que serao implementados. (atualizar `docs/modelagem.md` com BFS, proximidade, intermediacao e modularidade)
+- [ ] Diagrama UML e descricao das principais classes/estruturas. (ver UML acima)
+- [x] Plano de desenvolvimento, cronograma e divisao de responsabilidades. (falta confirmar os 5 integrantes)
 
 ## Etapa 2 - Desenvolvimento da ferramenta
 
@@ -34,13 +34,13 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 - [x] Implementar uma primeira heuristica de comunidades.
 - [x] Implementar relacoes entre areas e recortes temporais iniciais.
 - [x] Criar menu minimo de console para o primeiro deploy.
-- [ ] Escolher e integrar base real de publicacoes.
-- [ ] Implementar importacao e validacao dos dados.
-- [x] Criar testes automatizados e validar casos de borda (centralidade e buscas; faltam testes de construcao do grafo, comunidades e areas).
-- [ ] Comparar algoritmos e validar a qualidade dos resultados.
+- [x] Escolher e integrar base real de publicacoes. (MADStat, `Data/`)
+- [x] Implementar importacao e validacao dos dados. (`Data/ImportadorCsv.cs`, `LeitorRData.cs`, `PreparadorMadStat.cs`)
+- [x] Criar testes automatizados e validar casos de borda (centralidade, buscas, API, importacao, `.RData` e experimentos; faltam testes dedicados de comunidades e areas).
+- [x] Comparar algoritmos e validar a qualidade dos resultados. (`dotnet run -- --experimentos`, modularidade)
 - [x] Criar interface grafica com visualizacao dos resultados para a versao final (pagina web em `Web/`, `dotnet run -- --web`).
-- [ ] Registrar evolucao no Git com commits individuais e frequentes.
-- [ ] Avaliar desempenho com diferentes tamanhos de entrada.
+- [ ] Registrar evolucao no Git com commits individuais e frequentes. (pendente: cada integrante precisa de commits proprios)
+- [x] Avaliar desempenho com diferentes tamanhos de entrada. (`resultados-experimentos.md`; refazer na maquina usada no relatorio)
 
 ## Etapa 3 - Apresentacao e relatorio final
 
@@ -70,7 +70,7 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 ### Repositorio e pacote final
 
 - [ ] Manter historico de commits no Git; commits individuais serao avaliados.
-- [ ] Revisar README e instrucoes para executar o projeto.
+- [x] Revisar README e instrucoes para executar o projeto.
 - [ ] Conferir codigo-fonte completo.
 - [ ] Conferir arquivo-fonte do relatorio (`.tex`).
 - [ ] Conferir PDF do relatorio.
@@ -83,5 +83,5 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 - A implementacao do problema deve usar **C#**.
 - Todos os integrantes devem participar do desenvolvimento relacionado a algoritmos de grafos; nao basta ficar somente com relatorio, interface ou modelagem.
 - Nao usar bibliotecas prontas para criacao/processamento do grafo (o enunciado cita NetworkX como exemplo proibido, exceto para comparacao de desempenho).
-- O trabalho final deve apresentar interface grafica com resultados; o menu de console deste primeiro prototipo nao substitui automaticamente essa exigencia.
+- O trabalho final deve apresentar interface grafica com resultados (pagina web em `Web/`, `dotnet run -- --web`); o menu de console nao substitui essa exigencia.
 - A ausencia de qualquer item exigido pode resultar em nota zero, conforme observacao do enunciado.
