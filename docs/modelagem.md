@@ -119,13 +119,13 @@ https://github.com/pedroluckeroth/RedesDeColaboracaoCientifica/blob/main/docs/UM
 
 ## 9. Plano de desenvolvimento
 
-1. **Modelagem:** concluida (este documento). Falta atualizar o diagrama UML.
+1. **Modelagem:** concluida (este documento).
 2. **Prototipo:** concluido, publicado no GitHub.
 3. **Dados reais:** concluido (MADStat, importacao e preparador em C#).
 4. **Algoritmos:** concluido (centralidade, buscas, comunidades, modularidade). Faltam testes dedicados de comunidades e conexoes entre areas.
 5. **Interface:** concluida (pagina web com grafo, ranking, caminho, areas e linha do tempo).
 6. **Experimentos:** concluidos (`resultados-experimentos.md`); refazer a medicao na maquina usada no relatorio.
-7. **Relatorio e apresentacao:** pendente. Redigir artigo SBC em LaTeX (12 a 15 paginas), preparar slides, roteiro do video (12 a 18 minutos) e demonstracao presencial (20 minutos).
+7. **Relatorio e apresentacao:** pendente, relatório concluido, preparar slides, roteiro do video (12 a 18 minutos).
 
 ## 10. Links uteis
 
