@@ -1,4 +1,4 @@
-name: Build .NET 10
+name: Build and test .NET 10
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -23,3 +23,6 @@ jobs:
 
       - name: Build
         run: dotnet build AnaliseRedesColaboracao.csproj --no-restore --configuration Release
+
+      - name: Test
+        run: dotnet test tests/AnaliseRedesColaboracao.Tests/AnaliseRedesColaboracao.Tests.csproj --configuration Release
