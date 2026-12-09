@@ -4,24 +4,21 @@
 
 1. Pedro Henrique Gomes Luckeroth
 2. Pedro Henrique Oliveira Siqueira
-3. Rodrigo Fernandes Ribeiro Pinto4
-4. Janaina Vasconcelos Alves
 
-**Pendencia:** o enunciado estabelece grupo de 5 alunos. Ainda faltam confirmar um integrantes.
+O grupo efetivamente participante do desenvolvimento foi composto pelos dois integrantes acima.
 
-## Divisao inicial sugerida
+## Participação no projeto
 
-A divisao abaixo e apenas uma proposta para organizar o trabalho. Deve ser validada pelo grupo e ajustada conforme disponibilidade e interesse. Ela nao substitui a exigencia de participacao coletiva no nucleo de grafos.
+Os dois integrantes participaram do desenvolvimento da solução e do núcleo de algoritmos em grafos. As atividades do projeto incluem:
 
-| Integrante / frente | Responsabilidade principal | Participacao obrigatoria no nucleo de grafos |
-|---|---|---|
-| Pedro Henrique Gomes Luckeroth | Estrutura da rede, modelagem das coautorias, importação e padronização dos dados. | Implementar e validar a construção do grafo e os pesos das arestas. |
-| Pedro Henrique Oliveira Siqueira | Centralidade, componentes conexas e testes dos algoritmos. Interface e visualização dos resultados | Implementar/validar as metricas e buscas na rede |
-| Rodrigo Fernandes Ribeiro Pinto | Experimentos, desempenho e comparação de abordagens | Implementar ou adaptar uma analise de grafos e participar da validacao  |
-| Janaina Vasconcelos Alves | Detecção de comunidades, conexões entre áreas e análise temporal. | Implementar e validar a detecção de comunidades e os recortes temporais. |
-## Acordos recomendados
+- Modelagem da rede de coautoria e construção do grafo ponderado.
+- Importação, validação e padronização da base MADStat.
+- Implementação e validação de algoritmos de busca, componentes conexas e centralidade.
+- Detecção e avaliação de comunidades, conexões entre áreas e recortes temporais.
+- Desenvolvimento da interface, testes e experimentos de desempenho.
 
-- Todos devem entender a modelagem, executar o programa e conseguir explicar ao menos parte dos algoritmos.
-- Cada integrante deve ter contribuicoes de codigo registradas em commits proprios.
-- O relatorio deve descrever o trabalho realmente realizado por cada pessoa, sem atribuir contribuicoes ficticias.
-- A interface, a coleta de dados e o relatorio sao frentes importantes, mas nenhuma delas deve ser a unica contribuicao de um integrante.
+As atividades foram desenvolvidas de forma conjunta; esta documentação não atribui frentes exclusivas sem registro que comprove uma divisão individual.
+
+## Observação sobre o enunciado
+
+O enunciado do Trabalho Prático 02/2026 prevê grupos de cinco alunos. O grupo que efetivamente participou deste projeto foi composto por dois integrantes. Esta documentação registra a composição real, sem alterar a exigência estabelecida pelo enunciado.
