@@ -6,7 +6,6 @@
 
 Projeto acadêmico da disciplina **Algoritmos em Grafos** (C# / .NET 10), Tema 08.
 
-Projeto academico da disciplina **Algoritmos em Grafos** (C# / .NET 10), Tema 08.
 
 ## Objetivo
 
