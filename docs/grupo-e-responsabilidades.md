@@ -2,23 +2,24 @@
 
 ## Integrantes
 
-1. Pedro Henrique Gomes Luckeroth
+1. Pedro Henrique Gomes Lückeroth
 2. Pedro Henrique Oliveira Siqueira
 
-O grupo efetivamente participante do desenvolvimento foi composto pelos dois integrantes acima.
+## Divisão de responsabilidades
 
-## Participação no projeto
+A divisão abaixo preserva as frentes inicialmente planejadas, com participação dos dois integrantes no núcleo de grafos, conforme exigido pelo trabalho. As entregas foram desenvolvidas de forma complementar; a divisão indica a frente de referência de cada integrante, não uma atuação isolada.
 
-Os dois integrantes participaram do desenvolvimento da solução e do núcleo de algoritmos em grafos. As atividades do projeto incluem:
+| Integrante / frente de referência | Responsabilidade principal | Participação no núcleo de grafos |
+|---|---|---|
+| **Pedro Henrique Gomes Lückeroth** | Estrutura da rede, modelagem das coautorias, importação e padronização dos dados. | Construção do grafo ponderado, representação de vértices/arestas e consistência da rede. Participação complementar na análise e validação dos algoritmos. |
+| **Pedro Henrique Oliveira Siqueira** | Centralidade, componentes conexas, buscas, testes dos algoritmos, interface e visualização dos resultados. | Implementação e validação de BFS, métricas de centralidade e caminhos; participação complementar na integração e validação da estrutura do grafo. |
 
-- Modelagem da rede de coautoria e construção do grafo ponderado.
-- Importação, validação e padronização da base MADStat.
-- Implementação e validação de algoritmos de busca, componentes conexas e centralidade.
-- Detecção e avaliação de comunidades, conexões entre áreas e recortes temporais.
-- Desenvolvimento da interface, testes e experimentos de desempenho.
+## Atividades compartilhadas
 
-As atividades foram desenvolvidas de forma conjunta; esta documentação não atribui frentes exclusivas sem registro que comprove uma divisão individual.
+Além das frentes de referência, os dois integrantes participaram do desenvolvimento integrado da solução, incluindo revisão da modelagem, integração entre dados, grafo e algoritmos, testes de funcionamento e validação dos resultados.
 
-## Observação sobre o enunciado
+As frentes de comunidades, conexões entre áreas, recortes temporais, experimentos e desempenho foram tratadas no desenvolvimento do projeto e integradas à solução. A autoria dos commits é um registro parcial da contribuição e não representa, isoladamente, toda a colaboração realizada.
 
-O enunciado do Trabalho Prático 02/2026 prevê grupos de cinco alunos. O grupo que efetivamente participou deste projeto foi composto por dois integrantes. Esta documentação registra a composição real, sem alterar a exigência estabelecida pelo enunciado.
+## Histórico de desenvolvimento
+
+O histórico do repositório registra contribuições dos dois integrantes em diferentes partes do projeto. Entre os arquivos alterados estão estruturas de grafo, algoritmos de busca e centralidade, importação de dados, API, interface, testes, documentação e experimentos. A divisão acima descreve as responsabilidades de referência sem excluir a participação conjunta.
