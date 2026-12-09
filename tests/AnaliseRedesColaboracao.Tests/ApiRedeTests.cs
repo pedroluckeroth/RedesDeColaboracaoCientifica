@@ -172,7 +172,7 @@ namespace AnaliseRedesColaboracao.Tests
             var autoresAntes = rede.Autores.Count;
 
             Assert.Throws<ArgumentException>(() => ApiRede.CadastrarPublicacao(rede, "", 2026, "Area", ["Novo Autor"]));
-            Assert.Throws<ArgumentException>(() => ApiRede.CadastrarPublicacao(rede, "Titulo", 1800, "Area", ["Novo Autor"]));
+            Assert.Throws<ArgumentOutOfRangeException>(() => ApiRede.CadastrarPublicacao(rede, "Titulo", 1800, "Area", ["Novo Autor"]));
             Assert.Throws<ArgumentException>(() => ApiRede.CadastrarPublicacao(rede, "Titulo", 2026, "  ", ["Novo Autor"]));
             Assert.Throws<ArgumentException>(() => ApiRede.CadastrarPublicacao(rede, "Titulo", 2026, "Area", []));
             Assert.Throws<ArgumentException>(() => ApiRede.CadastrarPublicacao(rede, "Titulo", 2026, "Area", [" ", ""]));
