@@ -7,19 +7,29 @@
 
 ## Divisão de responsabilidades
 
-A divisão abaixo preserva as frentes inicialmente planejadas, com participação dos dois integrantes no núcleo de grafos, conforme exigido pelo trabalho. As entregas foram desenvolvidas de forma complementar; a divisão indica a frente de referência de cada integrante, não uma atuação isolada.
+As frentes inicialmente previstas foram redistribuídas entre os dois participantes. Cada linha indica a principal frente de atuação, mantendo a colaboração no núcleo de algoritmos em grafos e na integração da ferramenta.
 
-| Integrante / frente de referência | Responsabilidade principal | Participação no núcleo de grafos |
+| Integrante | Frente principal | Atividades e entregas |
 |---|---|---|
-| **Pedro Henrique Gomes Lückeroth** | Estrutura da rede, modelagem das coautorias, importação e padronização dos dados. | Construção do grafo ponderado, representação de vértices/arestas e consistência da rede. Participação complementar na análise e validação dos algoritmos. |
-| **Pedro Henrique Oliveira Siqueira** | Centralidade, componentes conexas, buscas, testes dos algoritmos, interface e visualização dos resultados. | Implementação e validação de BFS, métricas de centralidade e caminhos; participação complementar na integração e validação da estrutura do grafo. |
+| **Pedro Henrique Gomes Lückeroth** | Modelagem, estrutura da rede e construção do grafo | Modelagem das coautorias; estrutura de autores, publicações e arestas ponderadas; implementação inicial de componentes conexas e centralidade de grau; primeira versão da propagação de rótulos, conexões entre áreas e recortes temporais; estrutura inicial do projeto e menu de console. |
+| **Pedro Henrique Oliveira Siqueira** | Algoritmos, dados, interface, testes e experimentos | Evolução das buscas em largura e caminhos mínimos; centralidades e GrafoIndexado; motor de caminhos e intermediação de Brandes; importação e preparação da base MADStat; API e interface web; modularidade, testes automatizados e experimentos de desempenho. |
 
-## Atividades compartilhadas
+## Atividades desenvolvidas em conjunto
 
-Além das frentes de referência, os dois integrantes participaram do desenvolvimento integrado da solução, incluindo revisão da modelagem, integração entre dados, grafo e algoritmos, testes de funcionamento e validação dos resultados.
+- Integração entre os dados importados, a estrutura do grafo e os algoritmos de análise.
+- Validação da modelagem e dos resultados produzidos pela ferramenta.
+- Evolução das análises de comunidades, conexões entre áreas e recortes temporais, desde a implementação inicial até a integração, avaliação e testes.
+- Revisão da documentação e preparação dos materiais de entrega.
 
-As frentes de comunidades, conexões entre áreas, recortes temporais, experimentos e desempenho foram tratadas no desenvolvimento do projeto e integradas à solução. A autoria dos commits é um registro parcial da contribuição e não representa, isoladamente, toda a colaboração realizada.
+## Evidências no histórico do Git
 
-## Histórico de desenvolvimento
+A divisão acima considera os arquivos alterados nos commits do repositório, e não apenas os títulos das tarefas:
 
-O histórico do repositório registra contribuições dos dois integrantes em diferentes partes do projeto. Entre os arquivos alterados estão estruturas de grafo, algoritmos de busca e centralidade, importação de dados, API, interface, testes, documentação e experimentos. A divisão acima descreve as responsabilidades de referência sem excluir a participação conjunta.
+- [Protótipo inicial — estrutura, grafo e primeiras análises](https://github.com/pedroluckeroth/RedesDeColaboracaoCientifica/commit/30ceba5fc22d3e2f5bc0fff7c6e4b974728c265f) — Pedro Henrique Gomes Lückeroth.
+- [Centralidade, componentes, buscas e testes](https://github.com/pedroluckeroth/RedesDeColaboracaoCientifica/commit/89884c538c4d105920c053871ed3927903316e41) — Pedro Henrique Oliveira Siqueira.
+- [API e interface web](https://github.com/pedroluckeroth/RedesDeColaboracaoCientifica/commit/e2519609c0fe05b2664e79645aa5cfad8de709c0) — Pedro Henrique Oliveira Siqueira.
+- [Importação e preparação da base MADStat](https://github.com/pedroluckeroth/RedesDeColaboracaoCientifica/commit/ea641a0875f3d2b7f40d583cbc0d2b2f447e0d45) — Pedro Henrique Oliveira Siqueira.
+- [Modularidade e experimentos de desempenho](https://github.com/pedroluckeroth/RedesDeColaboracaoCientifica/commit/3aec891ecc27c4b76fa011c472f6469f8d034c1c) — Pedro Henrique Oliveira Siqueira.
+- [Testes de comunidades, conexões entre áreas e recortes temporais](https://github.com/pedroluckeroth/RedesDeColaboracaoCientifica/commit/85b9e0211a0126a101473519b254715d948c0a90) — contribuição complementar de Pedro Henrique Gomes Lückeroth.
+
+O histórico de commits registra alterações de código e documentação; a tabela descreve as frentes de referência e a colaboração entre os participantes, sem atribuir exclusividade onde houve evolução conjunta.
