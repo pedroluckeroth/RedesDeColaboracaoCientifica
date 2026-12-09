@@ -1,4 +1,10 @@
-# Analise de Redes de Colaboracao Cientifica
+# Análise de Redes de Colaboração Científica
+
+**Integrantes**
+- Pedro Henrique Gomes Lückeroth
+- Pedro Henrique Oliveira Siqueira
+
+Projeto acadêmico da disciplina **Algoritmos em Grafos** (C# / .NET 10), Tema 08.
 
 Projeto academico da disciplina **Algoritmos em Grafos** (C# / .NET 10), Tema 08.
 
