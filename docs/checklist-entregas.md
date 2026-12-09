@@ -61,7 +61,7 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 
 ### Apresentacao e demonstracao
 
-- [ ] Preparar slides.
+- [x] Preparar slides.
 - [ ] Preparar demonstracao funcional da ferramenta.
 - [ ] Garantir participacao dos dois integrantes efetivos.
 - [ ] Planejar apresentacao presencial de 20 minutos.
