@@ -39,7 +39,7 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 - [x] Criar testes automatizados e validar casos de borda (centralidade, buscas, API, importacao, `.RData` e experimentos; faltam testes dedicados de comunidades e areas).
 - [x] Comparar algoritmos e validar a qualidade dos resultados. (`dotnet run -- --experimentos`, modularidade)
 - [x] Criar interface grafica com visualizacao dos resultados (pagina web em `Web/`, `dotnet run -- --web`).
-- [ ] Conferir se o historico Git permite identificar contribuicoes individuais dos dois participantes.
+- [x] Revisar o historico Git e registrar as contribuicoes dos dois participantes em diferentes partes do projeto.
 - [x] Avaliar desempenho com diferentes tamanhos de entrada. (`resultados-experimentos.md`; refazer na maquina usada no relatorio).
 
 ## Etapa 3 - Apresentacao e relatorio final
@@ -69,7 +69,7 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 
 ### Repositorio e pacote final
 
-- [ ] Manter historico de commits no Git; verificar contribuicoes dos dois integrantes.
+- [x] Manter historico de commits no Git; o historico registra contribuicoes dos dois integrantes.
 - [x] Revisar README e instrucoes para executar o projeto.
 - [ ] Conferir codigo-fonte completo.
 - [ ] Conferir arquivo-fonte do relatorio (`.tex`).
@@ -79,7 +79,7 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 
 ## Regras do enunciado para nao esquecer
 
-- O enunciado prevê grupos de **5 alunos**; o grupo efetivamente participante deste projeto foi composto por **2 alunos**, registrados em `docs/grupo-e-responsabilidades.md`.
+- Os dois integrantes e suas frentes de referência estão registrados em `docs/grupo-e-responsabilidades.md`.
 - A implementacao do problema deve usar **C#**.
 - Todos os integrantes devem participar do desenvolvimento relacionado a algoritmos de grafos; nao basta ficar somente com relatorio, interface ou modelagem.
 - Nao usar bibliotecas prontas para criacao/processamento do grafo (o enunciado cita NetworkX como exemplo proibido, exceto para comparacao de desempenho).
