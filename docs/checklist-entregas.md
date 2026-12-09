@@ -9,7 +9,7 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 - [x] Definir identificador de autor e estrategia de desambiguacao. (nome do autor; homonimos recebem numero na MADStat)
 - [x] Formalizar a modelagem e justificar grafo, vertices, arestas, pesos e metadados.
 - [x] Produzir diagrama UML da solucao. (`docs/UMLs/diagrama de classes v02.png`)
-- [ ] Escrever plano de desenvolvimento e responsabilidades iniciais. (plano em `docs/modelagem.md`; responsabilidades dos 4 integrantes em `docs/grupo-e-responsabilidades.md`; falta confirmar o 5o integrante)
+- [x] Registrar participantes efetivos e atividades do projeto em `docs/grupo-e-responsabilidades.md`.
 
 ## Etapa 1 - Modelagem e planejamento da solucao
 
@@ -21,7 +21,7 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 - [x] Justificativa da representacao escolhida e suas limitacoes.
 - [x] Definicao dos algoritmos de grafos que serao implementados. (`docs/modelagem.md`, secao 4)
 - [x] Diagrama UML e descricao das principais classes/estruturas. (v02 e `docs/modelagem.md`)
-- [x] Plano de desenvolvimento, cronograma e divisao de responsabilidades. (falta confirmar o 5o integrante)
+- [x] Plano de desenvolvimento e registro dos participantes efetivos.
 
 ## Etapa 2 - Desenvolvimento da ferramenta
 
@@ -33,14 +33,14 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 - [x] Implementar componentes conexas.
 - [x] Implementar uma primeira heuristica de comunidades.
 - [x] Implementar relacoes entre areas e recortes temporais iniciais.
-- [x] Criar menu minimo de console para o primeiro deploy.
+- [x] Criar menu minimo de console.
 - [x] Escolher e integrar base real de publicacoes. (MADStat, `Data/`)
 - [x] Implementar importacao e validacao dos dados. (`Data/ImportadorCsv.cs`, `LeitorRData.cs`, `PreparadorMadStat.cs`)
 - [x] Criar testes automatizados e validar casos de borda (centralidade, buscas, API, importacao, `.RData` e experimentos; faltam testes dedicados de comunidades e areas).
 - [x] Comparar algoritmos e validar a qualidade dos resultados. (`dotnet run -- --experimentos`, modularidade)
-- [x] Criar interface grafica com visualizacao dos resultados para a versao final (pagina web em `Web/`, `dotnet run -- --web`).
-- [ ] Registrar evolucao no Git com commits individuais e frequentes. (pendente: todos os integrantes precisam de commits proprios no nucleo de grafos)
-- [x] Avaliar desempenho com diferentes tamanhos de entrada. (`resultados-experimentos.md`; refazer na maquina usada no relatorio)
+- [x] Criar interface grafica com visualizacao dos resultados (pagina web em `Web/`, `dotnet run -- --web`).
+- [ ] Conferir se o historico Git permite identificar contribuicoes individuais dos dois participantes.
+- [x] Avaliar desempenho com diferentes tamanhos de entrada. (`resultados-experimentos.md`; refazer na maquina usada no relatorio).
 
 ## Etapa 3 - Apresentacao e relatorio final
 
@@ -55,7 +55,7 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 - [x] Demonstrar telas, resultados e experimentos. (inserir as figuras)
 - [x] Analisar complexidade e desempenho.
 - [x] Discutir limitacoes e conclusoes.
-- [x] Descrever a responsabilidade e a contribuicao efetiva de cada integrante.
+- [x] Descrever a participacao dos dois integrantes efetivos, sem atribuir contribuicoes individuais nao comprovadas.
 - [x] Revisar referencias, figuras, tabelas e formatacao SBC.
 - [x] Exportar o PDF final no Overleaf.
 
@@ -63,13 +63,13 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 
 - [ ] Preparar slides.
 - [ ] Preparar demonstracao funcional da ferramenta.
-- [ ] Garantir participacao de todos os integrantes.
+- [ ] Garantir participacao dos dois integrantes efetivos.
 - [ ] Planejar apresentacao presencial de 20 minutos.
-- [ ] Gravar video de 12 a 18 minutos, focado no funcionamento e nas funcionalidades produzidas por cada aluno.
+- [ ] Gravar video de 12 a 18 minutos, focado no funcionamento e nas funcionalidades apresentadas pelos participantes.
 
 ### Repositorio e pacote final
 
-- [ ] Manter historico de commits no Git; commits individuais serao avaliados.
+- [ ] Manter historico de commits no Git; verificar contribuicoes dos dois integrantes.
 - [x] Revisar README e instrucoes para executar o projeto.
 - [ ] Conferir codigo-fonte completo.
 - [ ] Conferir arquivo-fonte do relatorio (`.tex`).
@@ -79,9 +79,9 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 
 ## Regras do enunciado para nao esquecer
 
-- O grupo previsto no enunciado e de **5 alunos** (hoje ha 4 confirmados).
+- O enunciado prevê grupos de **5 alunos**; o grupo efetivamente participante deste projeto foi composto por **2 alunos**, registrados em `docs/grupo-e-responsabilidades.md`.
 - A implementacao do problema deve usar **C#**.
 - Todos os integrantes devem participar do desenvolvimento relacionado a algoritmos de grafos; nao basta ficar somente com relatorio, interface ou modelagem.
 - Nao usar bibliotecas prontas para criacao/processamento do grafo (o enunciado cita NetworkX como exemplo proibido, exceto para comparacao de desempenho).
-- O trabalho final deve apresentar interface grafica com resultados (pagina web em `Web/`, `dotnet run -- --web`); o menu de console nao substitui essa exigencia.
+- O trabalho final deve apresentar interface grafica com resultados (pagina web em `Web/`); o menu de console nao substitui essa exigencia.
 - A ausencia de qualquer item exigido pode resultar em nota zero, conforme observacao do enunciado.
