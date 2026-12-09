@@ -36,7 +36,7 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 - [x] Criar menu minimo de console.
 - [x] Escolher e integrar base real de publicacoes. (MADStat, `Data/`)
 - [x] Implementar importacao e validacao dos dados. (`Data/ImportadorCsv.cs`, `LeitorRData.cs`, `PreparadorMadStat.cs`)
-- [x] Criar testes automatizados e validar casos de borda (centralidade, buscas, API, importacao, `.RData` e experimentos; faltam testes dedicados de comunidades e areas).
+- [x] Criar testes automatizados e validar casos de borda: centralidade, buscas, API, importacao, `.RData`, experimentos, comunidades, conexoes entre areas e recortes temporais.
 - [x] Comparar algoritmos e validar a qualidade dos resultados. (`dotnet run -- --experimentos`, modularidade)
 - [x] Criar interface grafica com visualizacao dos resultados (pagina web em `Web/`, `dotnet run -- --web`).
 - [x] Revisar o historico Git e registrar as contribuicoes dos dois participantes em diferentes partes do projeto.
@@ -55,7 +55,7 @@ Organizacao baseada no enunciado do Trabalho Pratico 02/2026. Confirmar no Canva
 - [x] Demonstrar telas, resultados e experimentos. (inserir as figuras)
 - [x] Analisar complexidade e desempenho.
 - [x] Discutir limitacoes e conclusoes.
-- [x] Descrever a participacao dos dois integrantes efetivos, sem atribuir contribuicoes individuais nao comprovadas.
+- [x] Descrever as frentes de referencia e as atividades compartilhadas dos dois integrantes, considerando o historico de commits.
 - [x] Revisar referencias, figuras, tabelas e formatacao SBC.
 - [x] Exportar o PDF final no Overleaf.
 
